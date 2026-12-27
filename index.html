@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>ZendeskExit — Offline Zendesk API Token &amp; 2027 Cutoff Audit</title>
+  <meta name="description" content="Scan code, Postman &amp; n8n exports offline for legacy Zendesk email/token auth before Apr 30, 2027, and track Jan 6 Autoreplies, Mar 31 Essential &amp; Jun 30 Bot Builder dates.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZendeskExit — Offline Zendesk API Token &amp; 2027 Cutoff Audit">
+  <meta property="og:description" content="100% offline browser auditor for Zendesk {email}/token Basic Auth in code, Postman, and n8n plus separate 2027 API token, AI agents Essential, Bot builder, and Autoreplies timelines.">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="pill ok">100% Offline · CSP connect-src 'none'</span>
+        <span class="pill danger">API Tokens End: 2027-04-30</span>
+        <span class="pill warn">AI Essential: 2027-03-31 · Bot Builder: 2027-06-30</span>
+        <span class="pill info" id="proStatusBadge">Free Mode — $24</span>
+      </div>
+      <h1>Audit Legacy Zendesk API Tokens &amp; 2027 Cutoffs Offline</h1>
+      <p class="sub">
+        Scan source code, <code>.env</code> files, Postman collections, and n8n workflows locally in your browser for legacy <code>{email}/token</code> Basic Auth before Zendesk permanently deactivates Ticketing, Help Center, and Voice API tokens on <strong>April 30, 2027</strong> — and separate the distinct 2027 timelines for AI agents - Essential, Bot builder, and Autoreplies.
+      </p>
+      <div class="notice-box">
+        <strong>Already have an official API Token Usage Report CSV?</strong> Zendesk Marketplace already lists the free local <a href="https://www.zendesk.com/marketplace/apps/support/1292500/api-token-migration-auditor/" target="_blank" rel="noopener noreferrer">API Token Migration Auditor</a> for browser-side CSV analysis. <strong>ZendeskExit</strong> complements it by scanning what a Usage Report CSV cannot see — <strong>source code, CI configs, Postman collections, and n8n workflows</strong> (including Base64-encoded Basic headers and dormant scripts) — with automatic local secret redaction and zero Zendesk login required.
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-scanner" role="tab">1. Code / Postman / n8n Scanner</button>
+      <button class="tab-btn" data-tab="tab-csv" role="tab">2. Usage Report CSV Cross-Check</button>
+      <button class="tab-btn" data-tab="tab-timeline" role="tab">3. Separate 2027 Timelines &amp; Planner</button>
+      <button class="tab-btn" data-tab="tab-faq" role="tab">4. Official Scope &amp; FAQ</button>
+    </div>
+
+    <section id="tab-scanner" class="panel active">
+      <div class="card">
+        <h2>Scan Code, .env, Postman Collections, or n8n JSON Offline</h2>
+        <p style="color:#94a3b8;font-size:14px;margin-top:0;">
+          Nothing leaves your browser. All detected API tokens, Basic Auth Base64 strings, and Bearer values are automatically redacted in the findings table and exported reports.
+        </p>
+        <div id="fileDropzone" class="dropzone">
+          <strong>Drop local files here</strong> (<code>.env</code>, <code>.json</code>, <code>.js</code>, <code>.ts</code>, <code>.py</code>, <code>.rb</code>, <code>.yml</code>, <code>.sh</code>, Postman / n8n exports) or click to browse
+          <input type="file" id="filePicker" multiple style="display:none;">
+        </div>
+        <textarea id="codeInput" placeholder="Or paste config, curl commands, Postman JSON, or n8n workflow JSON here..."></textarea>
+        <div class="btn-row">
+          <button class="btn" id="scanCodeBtn">Run Offline Audit</button>
+          <button class="btn secondary" id="loadSampleCodeBtn">Load Synthetic Sample (example.invalid)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Audit Results (Secrets Auto-Redacted)</h3>
+        <div id="auditSummary" class="grid-3" style="margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Location</th>
+                <th>Severity</th>
+                <th>Finding</th>
+                <th>Redacted Snippet</th>
+                <th>Migration Guidance</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr><td colspan="5" style="color:#94a3b8;">Drop files or click "Load Synthetic Sample" to run a local scan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-csv" class="panel">
+      <div class="card">
+        <h2>Cross-Check Official API Token Usage Report CSV Locally</h2>
+        <p style="color:#94a3b8;font-size:14px;margin-top:0;">
+          Paste or load your Zendesk API Token Usage Report CSV to flag tokens approaching the <strong>30-day inactivity auto-deactivation</strong> threshold (live since 2026-07-28; permanently deleted 60 days after deactivation) and prioritize active tokens before <strong>2027-04-30</strong>.
+        </p>
+        <div class="warn-box">
+          <strong>Coverage note:</strong> A Usage Report CSV only lists tokens that made API calls during the report window. It cannot detect dormant scripts, Postman collections, or n8n templates waiting to run — use Tab 1 to audit those repositories directly.
+        </div>
+        <input type="file" id="csvFilePicker" accept=".csv,text/csv" style="margin-bottom:10px;">
+        <textarea id="csvInput" placeholder="Paste API Token Usage Report CSV here..."></textarea>
+        <div class="btn-row">
+          <button class="btn" id="parseCsvBtn">Analyze CSV Offline</button>
+          <button class="btn secondary" id="loadSampleCsvBtn">Load Synthetic Sample CSV</button>
+        </div>
+        <p id="csvStatus" style="font-size:13px;color:#93c5fd;margin-top:12px;"></p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>User</th>
+                <th>Status</th>
+                <th>Last Used</th>
+                <th>Requests</th>
+                <th>2027 Risk Assessment</th>
+              </tr>
+            </thead>
+            <tbody id="csvTableBody">
+              <tr><td colspan="6" style="color:#94a3b8;">No CSV analyzed yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-timeline" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Interactive 2027 Track Planner</h2>
+          <p style="color:#94a3b8;font-size:14px;">Select what your Zendesk instance uses to separate the distinct 2027 cutoff dates:</p>
+          <label class="check-row"><input type="checkbox" id="chkTokens" checked> <span>API tokens on Ticketing, Help Center, or Voice APIs</span></label>
+          <label class="check-row"><input type="checkbox" id="chkAutoreplies" checked> <span>Legacy Autoreplies (Help Center article recommendations)</span></label>
+          <label class="check-row"><input type="checkbox" id="chkAutorepliesExt"> <span>We have an approved Autoreplies extension (shifts cutoff from Jan 6 to Mar 10, 2027)</span></label>
+          <label class="check-row"><input type="checkbox" id="chkAiEssential" checked> <span>AI agents - Essential</span></label>
+          <label class="check-row"><input type="checkbox" id="chkBotBuilder" checked> <span>Legacy Bot builder, answers, and intents</span></label>
+          <label class="check-row"><input type="checkbox" id="chkAiAdvanced"> <span>Already purchased AI agents - Advanced (out of scope for Essential/Bot builder EOS)</span></label>
+          <div id="plannerOutput" style="margin-top:14px;"></div>
+        </div>
+        <div class="card">
+          <h2>Verified 2026–2027 Official Milestones</h2>
+          <div id="timelineList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-faq" class="panel">
+      <div class="card">
+        <h2>Official Guardrails &amp; Frequently Asked Questions</h2>
+        <h3>1. Which Zendesk products are affected by the 2027-04-30 API token removal?</h3>
+        <p style="color:#cbd5e1;font-size:14px;">
+          Per Zendesk's <a href="https://support.zendesk.com/hc/en-us/articles/10840968198042-Announcing-the-removal-of-API-tokens-as-an-authentication-method-for-API-requests" target="_blank" rel="noopener noreferrer">API token removal announcement</a>, this applies specifically to <strong>Ticketing, Help Center, and Voice APIs</strong> using API tokens — not other Zendesk products. <strong>OAuth and API tokens can run in parallel until 2027-04-30</strong>, so you can migrate incrementally without a big-bang cutover.
+        </p>
+        <h3>2. Do AI agents - Essential and legacy Bot builder shut down on the same date?</h3>
+        <p style="color:#cbd5e1;font-size:14px;">
+          No. Per Zendesk's <a href="https://support.zendesk.com/hc/en-us/articles/10904648529690-Announcing-the-end-of-support-for-AI-agents-Essential-and-legacy-functionality-Important-dates-and-migration-guidance" target="_blank" rel="noopener noreferrer">AI agents Essential &amp; legacy EOS notice</a> (updated Dec 7, 2026): <strong>AI agents - Essential</strong> self-service migration ends <strong>2027-01-31</strong>, auto-upgrades run <strong>2027-02-01 to 2027-03-31</strong>, and final shutdown is <strong>2027-03-31</strong>. Legacy <strong>Bot builder, answers, and intents</strong> auto-upgrade from <strong>mid-February to 2027-03-31</strong>, with final shutdown on <strong>2027-06-30</strong>. Customers on <strong>AI agents - Advanced</strong> are out of scope.
+        </p>
+        <h3>3. What happens to Autoreplies?</h3>
+        <p style="color:#cbd5e1;font-size:14px;">
+          Autoreplies article recommendations end <strong>2027-01-06</strong> (or <strong>2027-03-10</strong> with an approved extension). Auto-replies still send afterward, but without Help Center article recommendations, and there is <strong>no automatic upgrade</strong>.
+        </p>
+        <h3>4. Will the AI agents upgrade automatically increase my Zendesk bill?</h3>
+        <p style="color:#cbd5e1;font-size:14px;">
+          Not necessarily. Official guidance states that after upgrading, the number of <strong>automated resolutions (AR)</strong> may change, and because pricing is tied to outcomes, usage and billing <em>may</em> be affected. Existing AR overage settings continue to apply.
+        </p>
+      </div>
+    </section>
+
+    <section class="pro-box">
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <h2 style="margin:0 0 8px;">ZendeskExit Pro Offline Kit — $24 One-Time</h2>
+          <p style="color:#cbd5e1;font-size:14px;margin:0 0 12px;">
+            Unlock air-gapped Markdown &amp; JSON redacted audit exports, plus the <code>.ics</code> calendar pack covering all 2027 API Token, Autoreplies, AI agents Essential, and Bot builder deadlines.
+          </p>
+          <div class="btn-row">
+            <button class="btn" id="exportMdBtn" disabled>Export Redacted Report (.md)</button>
+            <button class="btn secondary" id="exportJsonBtn" disabled>Export Audit JSON (.json)</button>
+            <button class="btn secondary" id="exportIcsBtn" disabled>Export 2027 Deadlines (.ics)</button>
+          </div>
+        </div>
+        <div>
+          <label for="licenseInput" style="font-size:13px;color:#cbd5e1;display:block;margin-bottom:6px;">Already have a Pro Offline License Key?</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="licenseInput" placeholder="ZDEX-PRO-XXXX">
+            <button class="btn" id="unlockBtn" style="white-space:nowrap;">Unlock</button>
+          </div>
+          <div id="unlockMsg" style="font-size:12px;margin-top:6px;color:#94a3b8;">Zero telemetry. License check runs 100% locally in your browser.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>ZendeskExit</strong> is an independent, 100% offline browser utility (strict CSP <code>connect-src 'none'</code>, zero uploads, zero Zendesk login, zero unverified affiliate links). Not affiliated with Zendesk, Inc.
+    </footer>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
