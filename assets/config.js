@@ -6,6 +6,7 @@ window.ZENDESKEXIT_CONFIG = {
   "proPriceLabel": "$24",
   "provisional": false,
   "licensePrefix": "ZDEX-PRO-",
-  "checkoutUrl": "",
-  "offlineBundleFilename": "zendeskexit-pro-offline-v1.zip"
+  "checkoutUrl": "https://soldevtools.sell.app/product/zendeskexit-offline-zendesk-api-token-2027-cutoff-audit",
+  "offlineBundleFilename": "zendeskexit-pro-offline-v1.zip",
+  "offlinePro": false
 };

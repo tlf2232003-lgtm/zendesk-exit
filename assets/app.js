@@ -6,7 +6,7 @@
 
   let lastAuditResults = [];
   let lastCsvResult = null;
-  let proUnlocked = Boolean(window.ZENDESKEXIT_PRO_PREUNLOCKED);
+  let proUnlocked = (typeof window !== "undefined" && !!window.ZENDESKEXIT_CONFIG && window.ZENDESKEXIT_CONFIG.offlinePro === true);
 
   const SAMPLE_CODE = `# Synthetic sample (.env + curl + Python + n8n snippet — example.invalid)
 ZENDESK_SUBDOMAIN=acme-support.example.invalid
@@ -281,19 +281,6 @@ Help Center Publisher,docs@example.invalid,active,2026-12-20,612
     });
 
     // Pro unlock
-    document.getElementById("unlockBtn").addEventListener("click", () => {
-      const val = (document.getElementById("licenseInput").value || "").trim().toUpperCase();
-      const msg = document.getElementById("unlockMsg");
-      if (/^ZDEX-PRO-[A-Z0-9]{4,}$/.test(val)) {
-        proUnlocked = true;
-        msg.textContent = "Pro Offline Kit unlocked locally. Export buttons are now active.";
-        msg.style.color = "#86efac";
-        updateProUI();
-      } else {
-        msg.textContent = "Enter a valid key formatted as ZDEX-PRO-XXXX (included in the Pro Offline ZIP).";
-        msg.style.color = "#fca5a5";
-      }
-    });
 
     document.getElementById("exportMdBtn").addEventListener("click", () => {
       downloadFile("zendeskexit-audit-report.md", buildMarkdownReport(), "text/markdown;charset=utf-8");
@@ -312,4 +299,35 @@ Help Center Publisher,docs@example.invalid,active,2026-12-20,612
   }
 
   document.addEventListener("DOMContentLoaded", init);
+})();
+
+;(function () {
+  function renderProPurchase() {
+    var cfg = window.ZENDESKEXIT_CONFIG || {};
+    var box = document.getElementById("pro-purchase");
+    if (!box) return;
+    var price = cfg.proPriceLabel || ("$" + (cfg.proPriceUsd || cfg.priceUsd));
+    if (!/one[ -]?time/i.test(price)) price += " one-time";
+    document.getElementById("pro-purchase-price").textContent = price;
+    var target = document.getElementById("pro-checkout");
+    target.textContent = "";
+    var url = typeof cfg.checkoutUrl === "string" ? cfg.checkoutUrl.trim() : "";
+    if (url && /^https:\/\//i.test(url)) {
+      var link = document.createElement("a");
+      link.id = "pro-get-link";
+      link.className = "btn";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Get Pro";
+      target.appendChild(link);
+    } else {
+      target.textContent = "Coming soon on SellApp";
+    }
+    if (cfg.offlinePro === true) {
+      target.textContent = "You are using the Pro offline package.";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderProPurchase);
+  else renderProPurchase();
 })();
